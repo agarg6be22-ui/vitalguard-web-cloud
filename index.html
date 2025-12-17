@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivHappy VitalGuard</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; padding:20px; }
+h2 { text-align:center; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.card {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,.1);
+  text-align:center;
+}
+button { margin:5px; padding:8px 15px; }
+</style>
+</head>
+
+<body>
+
+<h2>LivHappy VitalGuard – Room Node</h2>
+
+<div class="grid">
+
+  <div class="card">🌡 Temperature<br><b id="t">--</b> °C</div>
+  <div class="card">💧 Humidity<br><b id="h">--</b> %</div>
+  <div class="card">⏲ Pressure<br><b id="p">--</b> hPa</div>
+  <div class="card">🔥 Gas<br><b id="g">--</b></div>
+  <div class="card">💡 Light<br><b id="l">--</b> lx</div>
+  <div class="card">🛏 Person Status<br><b id="ps">--</b></div>
+
+  <div class="card">📡 Kitchen IR<br><b id="kir">--</b></div>
+  <div class="card">🔥 Kitchen Gas<br><b id="kg">--</b></div>
+  <div class="card">🔥 Kitchen Flame<br><b id="kf">--</b></div>
+
+  <div class="card">
+    ❄ AC Control<br>
+    <button onclick="setPin('V6',1)">ON</button>
+    <button onclick="setPin('V6',0)">OFF</button>
+  </div>
+
+  <div class="card">
+    🔥 Heater Control<br>
+    <button onclick="setPin('V7',1)">ON</button>
+    <button onclick="setPin('V7',0)">OFF</button>
+  </div>
+
+  <div class="card">
+    🧯 Valve Control<br>
+    <button onclick="setPin('V11',1)">OPEN</button>
+    <button onclick="setPin('V11',0)">CLOSE</button>
+  </div>
+
+</div>
+
+<script>
+async function read(pin,id){
+  const r = await fetch(`/read/${pin}`);
+  const d = await r.json();
+  document.getElementById(id).innerText =
+    d.value === "OFFLINE" ? "OFFLINE" : d.value;
+}
+
+async function setPin(pin,val){
+  await fetch(`/write/${pin}/${val}`);
+}
+
+setInterval(()=>{
+  read("V0","t");
+  read("V1","h");
+  read("V2","p");
+  read("V3","g");
+  read("V4","l");
+  read("V5","ps");
+  read("V10","kir");
+  read("V8","kg");
+  read("V9","kf");
+},2000);
+</script>
+
+</body>
+</html>
+
