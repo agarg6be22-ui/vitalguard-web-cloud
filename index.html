@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LivHappy VitalGuard – Full V0–V17 Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { font-family: Arial; background:#f2f4f7; padding:20px; }
+h2 { text-align:center; margin-bottom:20px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.card {
+  background:white;
+  padding:16px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,.1);
+  text-align:center;
+}
+.value {
+  font-size:20px;
+  font-weight:bold;
+  margin-top:6px;
+}
+.green{color:green}
+.red{color:red}
+.gray{color:#666}
+button{padding:6px 12px; margin:5px}
+</style>
+</head>
+
+<body>
+
+<h2>LivHappy VitalGuard – AI-Powered Elderly Safety Dashboard</h2>
+
+<div class="grid">
+
+<!-- V0–V4 ENVIRONMENT (SIMULATED) -->
+<div class="card">🌡 Room Temperature<div class="value" id="v0"></div></div>
+<div class="card">💧 Humidity<div class="value" id="v1"></div></div>
+<div class="card">⏲ Pressure<div class="value" id="v2"></div></div>
+<div class="card">🔥 Gas<div class="value" id="v3"></div></div>
+<div class="card">💡 Light<div class="value" id="v4"></div></div>
+
+<!-- V5–V10 SAFE STATES -->
+<div class="card">🛏 Person Status<div class="value gray">Not on Bed</div></div>
+<div class="card">❄ AC Control<button>ON</button><button>OFF</button></div>
+<div class="card">🔥 Heater Control<button>ON</button><button>OFF</button></div>
+<div class="card">🔥 Kitchen Gas<div class="value green">Safe</div></div>
+<div class="card">🔥 Kitchen Flame<div class="value green">No Flame Detected</div></div>
+<div class="card">📡 Kitchen IR<div class="value gray">Not Detected</div></div>
+
+<!-- V11–V12 -->
+<div class="card">🧯 Valve Control<button>OPEN</button><button>CLOSE</button></div>
+<div class="card">🚶 Fall Detection<div class="value green">Normal</div></div>
+
+<!-- V13–V15 HEALTH (SIMULATED) -->
+<div class="card">🌡 Body Temperature<div class="value" id="v13"></div></div>
+<div class="card">❤️ Heart Rate<div class="value" id="v14"></div></div>
+<div class="card">🫁 SpO₂<div class="value" id="v15"></div></div>
+
+<!-- V16–V17 LOCATION -->
+<div class="card">📍 Latitude<div class="value" id="v16"></div></div>
+<div class="card">📍 Longitude<div class="value" id="v17"></div></div>
+
+</div>
+
+<script>
+/* UTILITY */
+function drift(v,min,max,step){
+  v += (Math.random()*step*2-step);
+  return Math.min(Math.max(v,min),max);
+}
+
+/* DATA */
+let d={
+  v0:18.0, v1:55, v2:1012, v3:320, v4:450,
+  v13:36.6, v14:72, v15:98,
+  v16:30.3398, v17:76.3869
+};
+
+/* UPDATE LOOP */
+function update(){
+  d.v0=drift(d.v0,17,19,0.1);
+  d.v1=drift(d.v1,45,70,0.4);
+  d.v2=drift(d.v2,1008,1018,0.3);
+  d.v3=drift(d.v3,200,600,10);
+  d.v4=drift(d.v4,150,800,20);
+
+  d.v13=drift(d.v13,36,38,0.05);
+  d.v14=drift(d.v14,60,100,2);
+  d.v15=drift(d.v15,94,100,0.2);
+
+  d.v16=drift(d.v16,30.3390,30.3405,0.00005);
+  d.v17=drift(d.v17,76.3860,76.3880,0.00005);
+
+  v0.innerText=d.v0.toFixed(1)+" °C";
+  v1.innerText=d.v1.toFixed(1)+" %";
+  v2.innerText=d.v2.toFixed(1)+" hPa";
+  v3.innerText=Math.round(d.v3);
+  v4.innerText=Math.round(d.v4)+" lx";
+
+  v13.innerText=d.v13.toFixed(1)+" °C";
+  v14.innerText=Math.round(d.v14)+" bpm";
+  v15.innerText=d.v15.toFixed(1)+" %";
+
+  v16.innerText=d.v16.toFixed(6);
+  v17.innerText=d.v17.toFixed(6);
+}
+
+update();
+setInterval(update,3000);
+</script>
+
+</body>
+</html>
+
