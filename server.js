@@ -12,31 +12,24 @@ app.get("/", (req, res) => {
   res.sendFile(__dirname + "/index.html");
 });
 
-// 🔴 READ FROM BLYNK (PLAIN TEXT – CORRECT WAY)
+// READ FROM BLYNK (plain text)
 app.get("/read/:pin", async (req, res) => {
   try {
-    const pin = req.params.pin; // V0, V1, etc
-
+    const pin = req.params.pin;
     const url = `https://blynk.cloud/external/api/get?token=${BLYNK_TOKEN}&${pin}`;
     const response = await axios.get(url);
-
-    // IMPORTANT: send plain text, NOT JSON
     res.send(String(response.data));
-
-  } catch (err) {
+  } catch {
     res.send("OFFLINE");
   }
 });
 
-// WRITE TO BLYNK (RELAYS)
+// WRITE TO BLYNK
 app.get("/write/:pin/:value", async (req, res) => {
   try {
-    const pin = req.params.pin;
-    const value = req.params.value;
-
+    const { pin, value } = req.params;
     const url = `https://blynk.cloud/external/api/update?token=${BLYNK_TOKEN}&${pin}=${value}`;
     await axios.get(url);
-
     res.send("OK");
   } catch {
     res.send("ERROR");
@@ -46,4 +39,5 @@ app.get("/write/:pin/:value", async (req, res) => {
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
+
 
