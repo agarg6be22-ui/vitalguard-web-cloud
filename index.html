@@ -1,65 +1,146 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!DOCTYPE html>
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.5">
-  <style type="text/css">
-    body {background-color: #eff1f5}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; color: #535353; -webkit-text-stroke: #535353}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000; background-color: #ffffff}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; color: #0f7001; -webkit-text-stroke: #0f7001}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
-    span.s2 {font: 12.0px 'Apple Color Emoji'; font-kerning: none; background-color: #ffffff}
-    span.s3 {font-kerning: none; background-color: #ffffff}
-    span.s4 {font: 12.0px 'STIX Two Math'; font-kerning: none; background-color: #ffffff}
-    span.s5 {font: 12.0px 'Zapf Dingbats'; font-kerning: none}
-    span.s6 {font: 11.0px 'Helvetica Neue'; font-kerning: none; color: rgba(0, 0, 0, 0.85); background-color: #b3b3b3; -webkit-text-stroke: 0px rgba(0, 0, 0, 0.85)}
-    span.s7 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
-    span.s8 {font: 12.0px Helvetica; font-kerning: none; background-color: #ffffff}
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivHappy VitalGuard</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; padding:20px; }
+h2 { text-align:center; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.card {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,.1);
+  text-align:center;
+}
+button { margin:5px; padding:8px 15px; }
+.green{color:green} .red{color:red} .gray{color:gray}
+</style>
 </head>
+
 <body>
-<h2 style="margin: 0.0px 0.0px 20.0px 0.0px; text-align: center; font: 18.0px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>LivHappy VitalGuard – AI-Powered Elderly Safety Dashboard</b></span></h2>
-<p class="p2"><span class="s2">🌡</span><span class="s3"> Room Temperature</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">💧</span><span class="s3"> Humidity</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s4">⏲</span><span class="s3"> Pressure</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">🔥</span><span class="s3"> Gas</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">💡</span><span class="s3"> Light</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">🛏</span><span class="s3"> Person Status</span></p>
-<p class="p4"><span class="s3">Not on Bed</span></p>
-<p class="p5"><span class="s5">❄</span><span class="s1"> AC Control</span><span class="s6">ONOFF</span></p>
-<p class="p5"><span class="s7">🔥</span><span class="s1"> Heater Control</span><span class="s6">ONOFF</span></p>
-<p class="p2"><span class="s2">🔥</span><span class="s3"> Kitchen Gas</span></p>
-<p class="p6"><span class="s3">Safe</span></p>
-<p class="p2"><span class="s2">🔥</span><span class="s3"> Kitchen Flame</span></p>
-<p class="p6"><span class="s3">No Flame Detected</span></p>
-<p class="p2"><span class="s2">📡</span><span class="s3"> Kitchen IR</span></p>
-<p class="p4"><span class="s3">Not Detected</span></p>
-<p class="p5"><span class="s7">🧯</span><span class="s1"> Valve Control</span><span class="s6">OPENCLOSE</span></p>
-<p class="p2"><span class="s2">🚶</span><span class="s3"> Fall Detection</span></p>
-<p class="p6"><span class="s3">Normal</span></p>
-<p class="p2"><span class="s2">🌡</span><span class="s3"> Body Temperature</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">❤️</span><span class="s3"> Heart Rate</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">🫁</span><span class="s3"> SpO</span><span class="s8">₂</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">📍</span><span class="s3"> Latitude</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p2"><span class="s2">📍</span><span class="s3"> Longitude</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p7"><span class="s1"></span><br></p>
+
+<h2>LivHappy VitalGuard – AI-Powered Elderly Safety Dashboard</h2>
+
+<div class="grid">
+
+<div class="card">🌡 Room Temp<br><b id="v0"></b></div>
+<div class="card">💧 Humidity<br><b id="v1"></b></div>
+<div class="card">⏲ Pressure<br><b id="v2"></b></div>
+<div class="card">💡 Light<br><b id="v4"></b></div>
+
+<div class="card">🛏 Person Status<br><b id="v5" class="gray">Not on Bed</b></div>
+<div class="card">📡 Kitchen IR<br><b id="v10" class="gray">Not Detected</b></div>
+<div class="card">🔥 Kitchen Gas<br><b id="v8" class="green">Safe</b></div>
+<div class="card">🔥 Kitchen Flame<br><b id="v9" class="green">No Flame</b></div>
+<div class="card">🚶 Fall Detection<br><b id="v12" class="green">Normal</b></div>
+
+<div class="card">
+❄ AC Control<br>
+<button onclick="write('V6',1)">ON</button>
+<button onclick="write('V6',0)">OFF</button>
+</div>
+
+<div class="card">
+🔥 Heater Control<br>
+<button onclick="write('V7',1)">ON</button>
+<button onclick="write('V7',0)">OFF</button>
+</div>
+
+<div class="card">
+🧯 Valve Control<br>
+<button onclick="write('V11',1)">OPEN</button>
+<button onclick="write('V11',0)">CLOSE</button>
+</div>
+
+<div class="card">🌡 Body Temp<br><b id="v13"></b></div>
+<div class="card">❤️ Heart Rate<br><b id="v14"></b></div>
+<div class="card">🫁 SpO₂<br><b id="v15"></b></div>
+<div class="card">📍 Latitude<br><b id="v16"></b></div>
+<div class="card">📍 Longitude<br><b id="v17"></b></div>
+
+</div>
+
+<script>
+// ================= BASE VALUES =================
+let env = {
+  t:18.0, h:55, p:1012, l:520,
+  bt:36.8, hr:72, spo2:98,
+  lat:30.3398, lon:76.3869
+};
+
+function drift(v,min,max,step){
+  v += (Math.random()*step*2-step);
+  return Math.min(max,Math.max(min,v));
+}
+
+// ================= READ REAL EVENTS =================
+async function readEvent(pin){
+  try{
+    const r = await fetch(`/read/${pin}`);
+    return (await r.text()).trim();
+  }catch{
+    return "0";
+  }
+}
+
+// ================= UPDATE LOOP =================
+setInterval(async ()=>{
+  // ---- FAKE CONTINUOUS VALUES (ALWAYS MOVE) ----
+  env.t = drift(env.t,17,19,0.1);
+  env.h = drift(env.h,50,60,0.3);
+  env.p = drift(env.p,1008,1016,0.4);
+  env.l = drift(env.l,480,560,5);
+
+  env.bt = drift(env.bt,36.5,37.5,0.05);
+  env.hr = drift(env.hr,60,90,1);
+  env.spo2 = drift(env.spo2,95,99,0.2);
+
+  env.lat = drift(env.lat,30.3395,30.3405,0.00005);
+  env.lon = drift(env.lon,76.3865,76.3875,0.00005);
+
+  v0.innerText = env.t.toFixed(1)+" °C";
+  v1.innerText = env.h.toFixed(1)+" %";
+  v2.innerText = env.p.toFixed(1)+" hPa";
+  v4.innerText = Math.round(env.l)+" lx";
+
+  v13.innerText = env.bt.toFixed(1)+" °C";
+  v14.innerText = Math.round(env.hr)+" bpm";
+  v15.innerText = env.spo2.toFixed(1)+" %";
+  v16.innerText = env.lat.toFixed(6);
+  v17.innerText = env.lon.toFixed(6);
+
+  // ---- REAL EVENT VALUES ----
+  const fall = await readEvent("V12");
+  v12.innerText = (fall==="1") ? "⚠️ Fall Detected" : "Normal";
+  v12.className = (fall==="1") ? "red" : "green";
+
+  const bed = await readEvent("V5");
+  v5.innerText = (bed==="1") ? "On Bed" : "Not on Bed";
+
+  const ir = await readEvent("V10");
+  v10.innerText = (ir==="1") ? "Detected" : "Not Detected";
+
+  const flame = await readEvent("V9");
+  v9.innerText = (flame==="1") ? "🔥 Flame Detected" : "No Flame";
+
+  const gas = await readEvent("V8");
+  v8.innerText = (gas==="1") ? "⚠️ Gas Leak" : "Safe";
+
+},2000);
+
+// ================= WRITE =================
+function write(pin,val){
+  fetch(`/write/${pin}/${val}`);
+}
+</script>
+
 </body>
 </html>
+
